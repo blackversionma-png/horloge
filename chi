@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.countdown {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  text-align: center;
+  max-width: 500px;
+}
+.countdown h2 {
+  margin: 0 0 15px 0;
+  color: #667eea;
+  font-size: 1.2em;
+}
+.time-boxes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 60px;
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  animation: pulse 2s infinite;
+}
+.box .number {
+  font-size: 1.5em;
+  font-weight: bold;
+  display: block;
+}
+.box .label {
+  font-size: 0.7em;
+  opacity: 0.9;
+  display: block;
+  margin-top: 5px;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.message {
+  margin-top: 15px;
+  font-style: italic;
+  color: #666;
+  font-size: 0.9em;
+}
+</style>
+</head>
+<body>
+<div class="countdown">
+  <h2>⏳ Fin 2026</h2>
+  <div class="time-boxes">
+    <div class="box"><span class="number" id="months">0</span><span class="label">Mois</span></div>
+    <div class="box"><span class="number" id="days">0</span><span class="label">Jours</span></div>
+    <div class="box"><span class="number" id="hours">0</span><span class="label">Heures</span></div>
+    <div class="box"><span class="number" id="minutes">0</span><span class="label">Min</span></div>
+    <div class="box"><span class="number" id="seconds">0</span><span class="label">Sec</span></div>
+  </div>
+  <div class="message">🎯 Chaque seconde compte !</div>
+</div>
+<script>
+function updateCountdown() {
+  const now = new Date();
+  const endOfYear = new Date('2026-12-31T23:59:59');
+  const diff = endOfYear - now;
+  
+  if (diff <= 0) {
+    document.querySelector('.message').textContent = '🎉 Bonne année 2027 !';
+    return;
+  }
+  
+  const seconds = Math.floor(diff / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+  const months = Math.floor(days / 30);
+  
+  document.getElementById('months').textContent = months;
+  document.getElementById('days').textContent = days % 30;
+  document.getElementById('hours').textContent = hours % 24;
+  document.getElementById('minutes').textContent = minutes % 60;
+  document.getElementById('seconds').textContent = seconds % 60;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
+  
